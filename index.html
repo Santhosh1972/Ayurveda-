@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cureveda - Your Health, Our Care, Gamified for You</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            background: #240a34;
+        }
+
+        .gradient-bg {
+            background-image: linear-gradient(135deg, #4b0082, #7f00ff, #8a2be2, #9932cc);
+            min-height: 100vh;
+        }
+
+        .glass {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+
+        .glow-button {
+            transition: all 0.3s ease;
+        }
+
+        .glow-button:hover {
+            box-shadow: 0 0 10px #a4e400, 0 0 20px #a4e400, 0 0 30px #a4e400;
+        }
+
+        .floating-icon {
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-icon:nth-child(2) { animation-delay: 2s; }
+        .floating-icon:nth-child(3) { animation-delay: 4s; }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-15px); }
+            100% { transform: translateY(0px); }
+        }
+
+        /* Page transitions */
+        .page {
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+        }
+
+        .page.active {
+            display: block;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Confetti animation */
+        .confetti-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 50;
+            overflow: hidden;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #a4e400;
+            animation: fall 3s ease-out forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(540deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-white">
+
+    <!-- Confetti Container -->
+    <div id="confetti-container" class="confetti-container"></div>
+
+    <div class="gradient-bg min-h-screen relative overflow-hidden">
+        
+        <!-- Animated Background Elements -->
+        <div class="absolute inset-0 z-0">
+            <svg class="w-full h-full" viewBox="0 0 100 100" preserveAspectRatio="none">
+                <defs>
+                    <linearGradient id="softGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                        <stop offset="0%" style="stop-color:rgb(75,0,130);stop-opacity:0.5" />
+                        <stop offset="100%" style="stop-color:rgb(153,50,204);stop-opacity:0.5" />
+                    </linearGradient>
+                </defs>
+                <path d="M0,0 Q50,150 100,0 L100,100 L0,100 Z" fill="url(#softGradient)" opacity="0.1"></path>
+                <circle cx="25" cy="10" r="5" fill="#a4e400" class="floating-icon"></circle>
+                <circle cx="75" cy="80" r="7" fill="#8a2be2" class="floating-icon"></circle>
+                <rect x="50" y="50" width="8" height="8" fill="#4b0082" class="floating-icon"></rect>
+            </svg>
+        </div>
+
+        <!-- Navigation Bar -->
+        <header class="p-4 md:p-6 lg:p-8 flex justify-between items-center z-10 relative">
+            <!-- Cureveda Logo -->
+            <button onclick="showPage('home')" class="flex items-center space-x-2 text-white hover:text-green-300 transition-colors duration-300">
+                <svg width="40" height="40" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="50" cy="50" r="45" stroke="#a4e400" stroke-width="5"/>
+                    <path d="M50 20 L50 80 M20 50 L80 50" stroke="#a4e400" stroke-width="5" stroke-linecap="round"/>
+                    <path d="M40 60 C45 75 55 75 60 60 C65 45 65 30 50 30 C35 30 35 45 40 60 Z" fill="#7f00ff" stroke="#a4e400" stroke-width="2"/>
+                </svg>
+                <span class="text-2xl font-bold">Cureveda</span>
+            </button>
+            
+            <!-- Navigation Links -->
+            <nav class="hidden md:flex space-x-6 lg:space-x-8">
+                <button onclick="showPage('home')" class="text-lg text-white hover:text-green-300 transition-colors duration-300">Home</button>
+                <button onclick="showPage('about')" class="text-lg text-white hover:text-green-300 transition-colors duration-300">About Us</button>
+                <button onclick="showPage('doctors')" class="text-lg text-white hover:text-green-300 transition-colors duration-300">Verified Doctors</button>
+                <button onclick="showPage('profile')" class="text-lg text-white hover:text-green-300 transition-colors duration-300">Profile</button>
+                <button onclick="showPage('contact')" class="text-lg text-white hover:text-green-300 transition-colors duration-300">Contact Us</button>
+            </nav>
+        </header>
+
+        <!-- Main Content Container -->
+        <main class="p-4 md:p-8 lg:p-12 z-10 relative">
+
+            <!-- Home Page Section -->
+            <section id="home" class="page active text-center py-20 md:py-32">
+                <div class="glass p-8 md:p-12 lg:p-16 rounded-3xl mx-auto max-w-4xl">
+                    <h1 class="text-4xl md:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tighter mb-4">
+                        Your Health, Our Care, Gamified for You
+                    </h1>
+                    <p class="text-lg md:text-xl lg:text-2xl mb-8 opacity-80">
+                        Blending ancient Ayurveda with modern healthcare, we make wellness an engaging journey.
+                    </p>
+                    <button onclick="showPage('profile')" class="glow-button bg-green-500 text-purple-900 font-bold py-3 px-8 rounded-full text-lg shadow-lg hover:bg-green-400 transform hover:scale-105 transition-transform duration-300">
+                        Start Your Health Journey
+                    </button>
+                </div>
+            </section>
+
+            <!-- About Us Page Section -->
+            <section id="about" class="page py-12">
+                <div class="glass p-8 md:p-12 rounded-3xl mx-auto max-w-4xl">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-center">About Cureveda</h2>
+                    <p class="text-lg mb-6 opacity-80 text-center">
+                        Cureveda was born from a simple idea: to make health and wellness a rewarding, even fun, experience. We believe the wisdom of Ayurveda, combined with the precision of modern medicine and the engagement of technology, can create a powerful, personalized path to well-being.
+                    </p>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 text-center mt-8">
+                        <div>
+                            <div class="text-4xl mb-2 text-green-400">🌿</div>
+                            <h3 class="text-2xl font-semibold">Our Mission</h3>
+                            <p class="mt-2 opacity-80">To empower individuals to take control of their health through a gamified platform that educates and rewards.</p>
+                        </div>
+                        <div>
+                            <div class="text-4xl mb-2 text-green-400">✨</div>
+                            <h3 class="text-2xl font-semibold">Our Vision</h3>
+                            <p class="mt-2 opacity-80">To become the world's most trusted platform for holistic, data-driven health and wellness.</p>
+                        </div>
+                        <div>
+                            <div class="text-4xl mb-2 text-green-400">🤝</div>
+                            <h3 class="text-2xl font-semibold">Our Team</h3>
+                            <p class="mt-2 opacity-80">A passionate group of doctors, developers, and designers united by a single goal: your well-being.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Verified Doctors Section -->
+            <section id="doctors" class="page py-12">
+                <div class="glass p-8 md:p-12 rounded-3xl mx-auto max-w-4xl">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8 text-center">Verified Doctors</h2>
+                    <p class="text-lg mb-8 opacity-80 text-center">Consult with our network of trusted, certified professionals and unlock your first achievement!</p>
+                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                        <!-- Doctor Card 1 -->
+                        <div class="glass p-6 rounded-2xl text-center">
+                            <img src="https://placehold.co/100x100/A4E400/240A34?text=DR" alt="Doctor Profile" class="w-24 h-24 rounded-full mx-auto mb-4 border-2 border-green-400">
+                            <h3 class="text-xl font-semibold">Dr. Anika Sharma</h3>
+                            <p class="opacity-80">Ayurvedic Practitioner</p>
+                            <div class="flex justify-center items-center my-2 text-yellow-400">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                            <button onclick="handleLevelUp(1)" class="w-full mt-4 bg-green-500 text-purple-900 font-bold py-2 px-4 rounded-full hover:bg-green-400 transition-colors duration-300">
+                                Consult Now
+                            </button>
+                        </div>
+                        <!-- Doctor Card 2 -->
+                        <div class="glass p-6 rounded-2xl text-center">
+                            <img src="https://placehold.co/100x100/A4E400/240A34?text=DR" alt="Doctor Profile" class="w-24 h-24 rounded-full mx-auto mb-4 border-2 border-green-400">
+                            <h3 class="text-xl font-semibold">Dr. Rohan Singh</h3>
+                            <p class="opacity-80">General Physician</p>
+                            <div class="flex justify-center items-center my-2 text-yellow-400">
+                                ⭐⭐⭐⭐☆
+                            </div>
+                            <button onclick="handleLevelUp(1)" class="w-full mt-4 bg-green-500 text-purple-900 font-bold py-2 px-4 rounded-full hover:bg-green-400 transition-colors duration-300">
+                                Consult Now
+                            </button>
+                        </div>
+                        <!-- Doctor Card 3 -->
+                        <div class="glass p-6 rounded-2xl text-center">
+                            <img src="https://placehold.co/100x100/A4E400/240A34?text=DR" alt="Doctor Profile" class="w-24 h-24 rounded-full mx-auto mb-4 border-2 border-green-400">
+                            <h3 class="text-xl font-semibold">Dr. Priya Gupta</h3>
+                            <p class="opacity-80">Wellness Coach</p>
+                            <div class="flex justify-center items-center my-2 text-yellow-400">
+                                ⭐⭐⭐⭐⭐
+                            </div>
+                            <button onclick="handleLevelUp(1)" class="w-full mt-4 bg-green-500 text-purple-900 font-bold py-2 px-4 rounded-full hover:bg-green-400 transition-colors duration-300">
+                                Consult Now
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Profile Status Section -->
+            <section id="profile" class="page py-12">
+                <div class="glass p-8 md:p-12 rounded-3xl mx-auto max-w-4xl text-center">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-8">My Health Profile</h2>
+                    
+                    <div class="mb-8">
+                        <img src="https://placehold.co/120x120/7F00FF/FFFFFF?text=YOU" alt="User Avatar" class="w-32 h-32 rounded-full mx-auto border-4 border-green-400">
+                        <h3 class="text-3xl font-semibold mt-4">Wellness Seeker</h3>
+                        <p class="opacity-80 text-lg">Current Level: <span id="userLevel">0</span></p>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mb-8">
+                        <h4 class="text-2xl font-semibold mb-2">Progress to Next Level</h4>
+                        <div class="w-full h-8 bg-gray-700 rounded-full overflow-hidden">
+                            <div id="progressBar" class="bg-green-500 h-full transition-all duration-500 ease-in-out" style="width: 0%;"></div>
+                        </div>
+                        <p class="text-sm mt-2 opacity-70"><span id="progressText">0%</span> Complete</p>
+                    </div>
+
+                    <!-- Achievements/Badges -->
+                    <div>
+                        <h4 class="text-2xl font-semibold mb-4">Achievements</h4>
+                        <div class="flex justify-center items-center space-x-4 flex-wrap">
+                            <div id="badge1" class="hidden text-center m-2">
+                                <span class="text-5xl text-green-400">
+                                    <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5l-4-4 1.41-1.41L11 14.67l7.59-7.59L20 8.5l-9 9z"/>
+                                    </svg>
+                                </span>
+                                <p class="text-sm mt-2 font-medium">Doctor's Friend</p>
+                            </div>
+                            <div id="badge2" class="hidden text-center m-2">
+                                <span class="text-5xl text-green-400">
+                                    <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M13.5 14.5c.25 0 .5-.1.7-.29.4-.4.4-1.01 0-1.41l-2.43-2.43-1.42 1.42 2.43 2.43c.4.4 1.01.4 1.41 0zM12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1.76 6.24c.78-.78 2.05-.78 2.83 0l3.29 3.29c.78.78.78 2.05 0 2.83l-3.29 3.29c-.78.78-2.05.78-2.83 0l-3.29-3.29c-.78-.78-.78-2.05 0-2.83l3.29-3.29z"/>
+                                    </svg>
+                                </span>
+                                <p class="text-sm mt-2 font-medium">Ayurveda Explorer</p>
+                            </div>
+                            <div id="badge3" class="hidden text-center m-2">
+                                <span class="text-5xl text-green-400">
+                                    <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.92c-.34-.05-.68-.09-1-.13-2.58-.28-4.85-1.55-6.66-3.36l1.41-1.41c1.55 1.55 3.52 2.5 5.71 2.84-.25-1.57-.6-3.13-.9-4.73l-1.92 1.92-1.41-1.41L11.75 8.5l4.24 4.24-1.41 1.41-1.92-1.92c.3.56.63 1.15.93 1.76.3.62.58 1.25.84 1.88.25.64.48 1.28.69 1.92.2.65.38 1.3.55 1.95.17.65.31 1.3.43 1.95.12.65.21 1.3.29 1.95zm.5-9.42L12 9.5l1.5-1.5.5-1.5-1.5-.5L12 5.5l-1.5.5-1.5 1.5.5 1.5L12 9.5zm2-3.5l-1.5-1.5-1.5 1.5.5 1.5 1.5-.5z"/>
+                                    </svg>
+                                </span>
+                                <p class="text-sm mt-2 font-medium">Wellness Seeker</p>
+                            </div>
+                            <div id="badge4" class="hidden text-center m-2">
+                                <span class="text-5xl text-green-400">
+                                    <svg class="w-16 h-16 mx-auto" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17.92c-.34-.05-.68-.09-1-.13-2.58-.28-4.85-1.55-6.66-3.36l1.41-1.41c1.55 1.55 3.52 2.5 5.71 2.84-.25-1.57-.6-3.13-.9-4.73l-1.92 1.92-1.41-1.41L11.75 8.5l4.24 4.24-1.41 1.41-1.92-1.92c.3.56.63 1.15.93 1.76.3.62.58 1.25.84 1.88.25.64.48 1.28.69 1.92.2.65.38 1.3.55 1.95.17.65.31 1.3.43 1.95.12.65.21 1.3.29 1.95zm.5-9.42L12 9.5l1.5-1.5.5-1.5-1.5-.5L12 5.5l-1.5.5-1.5 1.5.5 1.5L12 9.5zm2-3.5l-1.5-1.5-1.5 1.5.5 1.5 1.5-.5z"/>
+                                    </svg>
+                                </span>
+                                <p class="text-sm mt-2 font-medium">Mind & Body Master</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Us Section -->
+            <section id="contact" class="page py-12">
+                <div class="glass p-8 md:p-12 rounded-3xl mx-auto max-w-4xl">
+                    <h2 class="text-4xl md:text-5xl font-bold mb-6 text-center">Contact Us</h2>
+                    <p class="text-lg mb-8 opacity-80 text-center">
+                        Have a question or need support? Reach out to us, and we'll be happy to help!
+                    </p>
+                    <form class="space-y-6">
+                        <input type="text" placeholder="Your Name" class="w-full p-4 glass rounded-xl text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-400" />
+                        <input type="email" placeholder="Your Email" class="w-full p-4 glass rounded-xl text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-400" />
+                        <textarea placeholder="Your Query" class="w-full p-4 glass rounded-xl text-white placeholder-gray-300 focus:outline-none focus:ring-2 focus:ring-green-400 h-32"></textarea>
+                        <button type="submit" class="w-full glow-button bg-green-500 text-purple-900 font-bold py-4 rounded-full text-lg shadow-lg hover:bg-green-400 transition-colors duration-300">
+                            Send Message
+                        </button>
+                    </form>
+                    <div class="mt-8">
+                        <div class="text-lg font-semibold mb-2">Support Chatbot (Coming Soon)</div>
+                        <p class="opacity-80">
+                            Our AI-powered chatbot is currently in development to provide instant assistance.
+                        </p>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        // Pages logic to simulate a single-page app
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+        }
+
+        // Gamification logic
+        let userLevel = 0;
+        let progress = 0;
+        const totalLevels = 4;
+        const levelData = {
+            1: { name: "Doctor's Friend", badgeId: "badge1", task: "Visit a doctor" },
+            2: { name: "Ayurveda Explorer", badgeId: "badge2", task: "Try Ayurveda medicines" },
+            3: { name: "Wellness Seeker", badgeId: "badge3", task: "Complete health assessment" },
+            4: { name: "Mind & Body Master", badgeId: "badge4", task: "Daily yoga/meditation" }
+        };
+
+        function updateProfile() {
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            const userLevelElement = document.getElementById('userLevel');
+
+            // Update user level and progress
+            userLevelElement.textContent = userLevel;
+            progress = (userLevel / totalLevels) * 100;
+            progressBar.style.width = `${progress}%`;
+            progressText.textContent = `${progress}%`;
+        }
+
+        function handleLevelUp(level) {
+            if (userLevel < totalLevels && level === userLevel + 1) {
+                userLevel = level;
+                updateProfile();
+                showBadge(level);
+                showConfetti();
+                setTimeout(() => {
+                    alert(`Congratulations! You unlocked the "${levelData[level].name}" badge!`);
+                }, 600);
+            } else if (level <= userLevel) {
+                 alert(`You have already completed this level! Keep going!`);
+            } else {
+                alert(`You must complete Level ${userLevel + 1} first!`);
+            }
+        }
+
+        function showBadge(level) {
+            const badgeElement = document.getElementById(levelData[level].badgeId);
+            if (badgeElement) {
+                badgeElement.classList.remove('hidden');
+                badgeElement.classList.add('animate-bounce');
+                setTimeout(() => {
+                    badgeElement.classList.remove('animate-bounce');
+                }, 1000);
+            }
+        }
+
+        function showConfetti() {
+            const confettiContainer = document.getElementById('confetti-container');
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.classList.add('confetti');
+                confetti.style.left = `${Math.random() * 100}vw`;
+                confetti.style.animationDelay = `${Math.random() * 0.5}s`;
+                confetti.style.backgroundColor = Math.random() > 0.5 ? '#a4e400' : '#8a2be2';
+                confettiContainer.appendChild(confetti);
+            }
+            setTimeout(() => {
+                confettiContainer.innerHTML = '';
+            }, 3000);
+        }
+
+        // Initial setup
+        document.addEventListener('DOMContentLoaded', () => {
+            updateProfile();
+        });
+
+        // Expose a function to interact with gamification. This can be expanded.
+        window.handleLevelUp = handleLevelUp;
+        window.showPage = showPage;
+    </script>
+</body>
+</html>
